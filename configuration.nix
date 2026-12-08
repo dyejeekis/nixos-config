@@ -133,6 +133,7 @@ in
 		# command line
 		vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
 		wget
+		fastfetch
 		git
 		gh
 		neovim
@@ -155,12 +156,14 @@ in
 		powertop
 		# gui
 		ghostty
-		ungoogled-chromium
+		microsoft-edge
+		# ungoogled-chromium
 		# google-chrome
 		mpv
 		obsidian
 		discord
 		telegram-desktop
+		viber
 		steam
 		spotify
 		qbittorrent
@@ -172,6 +175,16 @@ in
 		rustdesk
 		kdePackages.kcalc
 		kdePackages.kolourpaint
+	];
+
+	# Overlays
+	nixpkgs.overlays = [
+	  (final: prev: {
+		viber = prev.viber.overrideAttrs (old: {
+		  # prepended, so it takes priority over Viber's bundled libs
+		  libPath = "${final.lib.makeLibraryPath [ final.ffmpeg_4 ]}:${old.libPath}";
+		});
+	  })
 	];
 
 	# Program configs
